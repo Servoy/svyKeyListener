@@ -2,3 +2,6 @@
 /keylistener.zip
 /dist/
 /.angular/
+
+/coverage/
+/coverage-report.md

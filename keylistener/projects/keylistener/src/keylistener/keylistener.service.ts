@@ -27,8 +27,8 @@ export class KeyListener implements IComponentContributorListener {
         const element = component.getNativeElement();
         const renderer = component.getRenderer();
         if (element) {
-            const attribute = element.getAttribute('keylistener');
-            if (!attribute) child.getAttribute('keylistener');
+            let attribute = element.getAttribute('keylistener');
+            if (!attribute) attribute = child.getAttribute('keylistener');
             if (attribute) {
                 renderer.listen(child, 'keyup', (event) => {
 					const eventObject = event.detail ? event.detail : event;
