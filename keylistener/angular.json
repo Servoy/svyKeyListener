@@ -1,7 +1,8 @@
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "cli": {
-    "analytics": "c73821cc-c3cd-481c-a275-0657b4a6c943"
+    "analytics": "c73821cc-c3cd-481c-a275-0657b4a6c943",
+    "packageManager": "pnpm"
   },
   "version": 1,
   "newProjectRoot": "projects",
@@ -9,18 +10,21 @@
     "@servoy/ngdesktoputils": {
       "projectType": "library",
       "root": "projects/keylistener",
-      "sourceRoot": "projects/keylistener/src",
+      "sourceRoot": "projects/keylistener",
       "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
             "tsConfig": "projects/keylistener/tsconfig.lib.json",
-            "project": "projects/keylistener/ng-package.json"
+            "outputPath": "dist/servoy/keylistener"
           },
           "configurations": {
             "production": {
               "tsConfig": "projects/keylistener/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "compilationMode": "full"
             }
           }
         },
